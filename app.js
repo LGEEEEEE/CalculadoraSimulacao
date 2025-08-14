@@ -3,16 +3,16 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
     const senha = document.getElementById('password').value;
     const messageEl = document.getElementById('message');
 
-    const res = await fetch('http://localhost:3000/login', {
+    // A URL foi alterada para um caminho relativo
+    const res = await fetch('/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nome, senha })
     });
 
     if (res.ok) {
-        // Se o login for bem-sucedido, armazena o nome do usuário e redireciona
         localStorage.setItem('userName', nome);
-        window.location.href = 'calculadora.html'; // Redireciona para a página da calculadora
+        window.location.href = 'calculadora.html';
     } else {
         const data = await res.text();
         messageEl.textContent = data;
@@ -31,7 +31,8 @@ document.getElementById('registerBtn').addEventListener('click', async () => {
         return;
     }
 
-    const res = await fetch('http://localhost:3000/register', {
+    // A URL foi alterada para um caminho relativo
+    const res = await fetch('/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nome, senha })
