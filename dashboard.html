@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Usuário</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2 id="welcome-message"></h2> 
+        <p>Esta é a sua página de painel.</p>
+        <button id="logoutBtn">Sair</button>
+    </div>
+    <script>
+        // O JavaScript para esta página irá aqui.
+        // Ele vai pegar o nome do usuário do localStorage e exibir na tela.
+        document.addEventListener('DOMContentLoaded', () => {
+            const userName = localStorage.getItem('userName');
+            if (userName) {
+                document.getElementById('welcome-message').textContent = `Olá ${userName}, você fez login corretamente!`;
+            } else {
+                // Redireciona de volta para a página de login se o nome do usuário não estiver disponível
+                window.location.href = 'index.html'; 
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                localStorage.removeItem('userName');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>
