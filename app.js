@@ -1,10 +1,12 @@
+// Substitua pelo endereço do seu backend no Railway
+const API_URL = "calculadorasimulacao-production.up.railway.app";
+
 document.getElementById('loginBtn').addEventListener('click', async () => {
     const nome = document.getElementById('username').value;
     const senha = document.getElementById('password').value;
     const messageEl = document.getElementById('message');
 
-    // A URL foi alterada para um caminho relativo
-    const res = await fetch('/login', {
+    const res = await fetch(`${API_URL}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nome, senha })
@@ -31,8 +33,7 @@ document.getElementById('registerBtn').addEventListener('click', async () => {
         return;
     }
 
-    // A URL foi alterada para um caminho relativo
-    const res = await fetch('/register', {
+    const res = await fetch(`${API_URL}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nome, senha })
