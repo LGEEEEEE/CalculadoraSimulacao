@@ -1,5 +1,5 @@
 // Substitua pelo endereço do seu backend no Railway
-const API_URL = "calculadorasimulacao-production.up.railway.app";
+const API_URL = "https://calculadorasimulacao-production.up.railway.app";
 
 document.getElementById('loginBtn').addEventListener('click', async () => {
     const nome = document.getElementById('username').value;
