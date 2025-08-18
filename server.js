@@ -11,13 +11,8 @@ app.use(express.json());
 app.use(express.static(__dirname));
 
 // Use variáveis de ambiente para a conexão com o banco de dados
-const dbConfig = {
-    host: process.env.MYSQL_HOST,
-    user: process.env.MYSQL_USER,
-    password: process.env.MYSQL_PASSWORD,
-    database: process.env.MYSQL_DATABASE,
-    port: process.env.MYSQL_PORT
-};
+
+const dbConfig = process.env.DATABASE_URL;
 
 app.post('/register', async (req, res) => {
     const { nome, senha } = req.body;
