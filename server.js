@@ -10,8 +10,14 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
 
-// Use a variável de ambiente para a string de conexão
-const dbConfig = process.env.DATABASE_URL;
+// Use variáveis de ambiente para a conexão com o banco de dados
+const dbConfig = {
+    host: process.env.MYSQL_HOST,
+    user: process.env.MYSQL_USER,
+    password: process.env.MYSQL_PASSWORD,
+    database: process.env.MYSQL_DATABASE,
+    port: process.env.MYSQL_PORT
+};
 
 app.post('/register', async (req, res) => {
     const { nome, senha } = req.body;
@@ -58,10 +64,6 @@ app.post('/login', async (req, res) => {
         console.error('Erro no login:', error);
         res.status(500).send('Erro no servidor.');
     }
-});
-
-app.get('/', (req, res) => {
-    res.sendFile(__dirname + '/index.html');
 });
 
 app.listen(PORT, () => {
